@@ -1,230 +1,313 @@
+# 🌍 International Buyer Finder
 
-﻿# International Buyer Finder
+**Discover. Connect. Manage. Grow Globally.**
 
-A full-stack web app for exporters to discover, manage, and export international buyer leads.
+International Buyer Finder is a web-based platform designed to help businesses discover potential international buyers, manage buyer information, track business opportunities, and export buyer records.
 
-Built with **React + Vite + Tailwind CSS** (frontend), **Node.js + Express** (backend), and **MongoDB/Mongoose** (database).
+The application provides a centralized dashboard, buyer discovery tools, authentication, and buyer pipeline management to simplify international business development.
 
-## Features
+## 🚀 Features
 
-- **Public dashboard**: `/` and `/dashboard` open without login using demo statistics. Restricted actions redirect to `/login` and return the user to the requested page after sign-in.
-- **Authentication**: Register/login with JWT, protected private routes, logout. Buyer records are scoped per user.
-- **Dashboard**: Total buyers, countries covered, recent records, pipeline/status overview.
-- **Find Buyers (API-based discovery)**: Search/filter potential buyers by product/industry, country, company, and location. Supports pagination, loading/empty/error states, and saving a discovered buyer to your pipeline.
-- **Buyer Management (manual CRM records)**: Add, view, edit, delete buyer records stored in MongoDB.
-- **Manual Buyer Entry**: Company name, contact, country, city, website, industry, email, phone, status, source, notes.
-- **Export module**:
-  - Export **searched/discovered (API) buyers** from Find Buyers (selected or all filtered, CSV/Excel).
-  - Export **manual/saved buyers** from Export Data (selected or all filtered, CSV/Excel).
-- **Security/production hardening**: Helmet, rate limiting, Mongo sanitization, CORS allowlist, input validation, JWT-protected API routes, env-based secrets.
+### 1. Dashboard
+- View buyer statistics and analytics.
+- Monitor buyer records and countries.
+- Track recent buyer activity.
+- Get an overview of your buyer pipeline.
 
-## Project structure
+### 2. Find International Buyers
+- Search for potential buyers by product or industry.
+- Filter buyers by country, company, and location.
+- Browse discovery results.
+- Save interesting buyers to your pipeline.
+
+### 3. Buyer Management
+- Add new buyer records.
+- View buyer details.
+- Edit existing buyer information.
+- Delete buyer records.
+- Organize buyers by status and source.
+
+### 4. Authentication and Security
+- User registration and login.
+- JWT-based authentication.
+- Protected application features.
+- Secure password hashing.
+- User-specific buyer data.
+- Logout functionality.
+
+### 5. Export Buyer Data
+- Export buyer information to CSV.
+- Export buyer information to Excel.
+- Organize and download buyer records.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend user interface |
+| Vite | Frontend build tool |
+| Tailwind CSS | Styling and responsive design |
+| Node.js | Backend runtime |
+| Express.js | Backend API |
+| MongoDB | Database |
+| Mongoose | Database modeling |
+| JWT | Authentication |
+| bcryptjs | Password hashing |
+| Helmet | Security headers |
+| Express Rate Limit | API rate limiting |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
+| MongoDB Atlas | Cloud database hosting |
+
+## 📁 Project Structure
 
 ```text
-API EXPORT/
-├── client/                 # React frontend (Vite)
-│   ├── public/_redirects   # Netlify SPA redirect
-│   ├── vercel.json         # Vercel SPA rewrite
-│   ├── .env                # Frontend env (local)
+international-buyer-finder/
+│
+├── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── utils/
 │   ├── .env.example
-│   └── src/
-│       ├── components/     # UI components (Sidebar, Topbar, BuyerForm, ProtectedRoute)
-│       ├── context/        # AuthContext
-│       ├── pages/          # Dashboard, FindBuyers, BuyersList, BuyerDetails, Add/Edit, ExportData, Login/Register
-│       ├── services/api.js # Axios instance + API helpers (adds JWT)
-│       └── utils/exportUtils.js
-├── server/                 # Express backend
-│   ├── .env                # Backend env (local) - DO NOT COMMIT
+│   ├── package.json
+│   └── vercel.json
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── services/
 │   ├── .env.example
-│   └── src/
-│       ├── config/db.js
-│       ├── controllers/    # auth + buyers + discovery controllers
-│       ├── middleware/     # JWT auth, ObjectId validation
-│       ├── models/         # User, Buyer (Mongoose)
-│       ├── routes/         # /api/auth, /api/buyers, /api/discover-buyers
-│       └── services/       # buyer search providers (sample/apollo/opencorporates)
+│   └── package.json
+│
 └── README.md
 ```
 
-## Prerequisites
+## 💻 Installation and Setup
 
-- Node.js 18+ (Node 20 recommended)
+### Prerequisites
+
+Install the following before running the project:
+
+- Node.js (LTS version recommended)
 - npm
-- MongoDB (local) or MongoDB Atlas (cloud)
+- MongoDB local installation or MongoDB Atlas account
+- Git
 
-## 1) Local setup (beginner-friendly)
+### Step 1: Clone the Repository
 
-### A. Clone/copy the project
-Place the project folder on your machine (you already have it).
-
-### B. Configure backend environment
-1. Open `server/.env`.
-2. Make sure these are set:
-
-```env
-PORT=5000
-NODE_ENV=development
-MONGO_URI=mongodb://127.0.0.1:27017/buyer_finder
-CLIENT_URL=http://localhost:5173
-
-JWT_SECRET=change_this_to_a_long_random_secret_before_production
-JWT_EXPIRES_IN=7d
-ALLOW_REGISTRATION=true
-
-RATE_LIMIT_MAX=300
-AUTH_RATE_LIMIT_MAX=20
-
-BUYER_DATA_PROVIDER=sample
-APOLLO_API_KEY=
-OPENCORPORATES_API_TOKEN=
+```bash
+git clone https://github.com/Shubham-web-ai/international-buyer-finder.git
 ```
 
-> Important: `JWT_SECRET` must be long/random in production. Never commit real secrets.
+Navigate into the project:
 
-### C. Configure frontend environment
-`client/.env`:
-
-```env
-VITE_API_URL=http://localhost:5000/api
+```bash
+cd international-buyer-finder
 ```
 
-### D. Install dependencies
-Open two terminals.
+### Step 2: Install Backend Dependencies
 
-**Terminal 1 (backend)**
 ```bash
 cd server
 npm install
 ```
 
-**Terminal 2 (frontend)**
+Create a `.env` file inside the `server` folder.
+
+Configure the following variables:
+
+```env
+PORT=5000
+NODE_ENV=development
+
+MONGO_URI=mongodb://127.0.0.1:27017/buyer_finder
+
+JWT_SECRET=your_secure_random_secret
+JWT_EXPIRES_IN=7d
+
+CLIENT_URL=http://localhost:5173
+
+ALLOW_REGISTRATION=true
+
+BUYER_DATA_PROVIDER=sample
+```
+
+For MongoDB Atlas, replace the local MongoDB URI with your Atlas connection string.
+
+### Step 3: Start the Backend
+
+From the `server` directory:
+
+```bash
+npm run dev
+```
+
+The backend will run at:
+
+```text
+http://localhost:5000
+```
+
+### Step 4: Install Frontend Dependencies
+
+Open another terminal:
+
 ```bash
 cd client
 npm install
 ```
 
-### E. Run the app
-Start backend (Terminal 1):
+Create a `.env` file inside the `client` folder:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+### Step 5: Start the Frontend
+
+From the `client` directory:
+
 ```bash
 npm run dev
 ```
 
-Start frontend (Terminal 2):
-```bash
-npm run dev
+Open the application:
+
+```text
+http://localhost:5173
 ```
 
-Open the frontend URL shown by Vite (usually `http://localhost:5173`).
+## 🔐 Environment Variables
 
-## 2) First-time login (auth)
+### Backend (`server/.env`)
 
-- The dashboard is public; click **Sign in** or any restricted action to open the login page.
-- The backend allows **first account creation** automatically when there are no users yet (bootstrap).
-- With `ALLOW_REGISTRATION=true` (default in this version), the **Sign Up** link creates accounts for additional users.
-- Set `ALLOW_REGISTRATION=false` if you want administrator-only accounts after bootstrap.
-
-## 3) Environment variables (reference)
-
-### Server (`server/.env`)
 | Variable | Description |
 |---|---|
-| `PORT` | Backend port (default 5000) |
-| `NODE_ENV` | `development` or `production` |
-| `MONGO_URI` | MongoDB connection string |
-| `CLIENT_URL` | Allowed frontend origin(s). Comma-separated for multiple |
-| `JWT_SECRET` | Secret used to sign JWTs (required) |
-| `JWT_EXPIRES_IN` | Token expiry (e.g. `7d`) |
-| `ALLOW_REGISTRATION` | `true`/`false` open registration after setup (`true` enables the public Sign Up flow) |
-| `RATE_LIMIT_MAX` | General API rate limit per 15 min/IP |
-| `AUTH_RATE_LIMIT_MAX` | Auth rate limit per 15 min/IP |
-| `BUYER_DATA_PROVIDER` | `sample`, `apollo`, or `opencorporates` |
-| `APOLLO_API_KEY` | Server-only Apollo API key |
-| `OPENCORPORATES_API_TOKEN` | Server-only OpenCorporates token |
+| PORT | Backend server port |
+| NODE_ENV | Application environment |
+| MONGO_URI | MongoDB connection string |
+| JWT_SECRET | Secret used for JWT authentication |
+| JWT_EXPIRES_IN | JWT expiration duration |
+| CLIENT_URL | Allowed frontend origin |
+| ALLOW_REGISTRATION | Controls user registration |
+| BUYER_DATA_PROVIDER | Buyer discovery provider |
 
-### Client (`client/.env`)
+### Frontend (`client/.env`)
+
 | Variable | Description |
 |---|---|
-| `VITE_API_URL` | Backend API base URL (e.g. `https://your-api.onrender.com/api`) |
+| VITE_API_URL | Backend API base URL |
 
-## 4) API endpoints (summary)
+**Security Note:** Never upload `.env` files, database credentials, JWT secrets, or private API keys to GitHub.
 
-### Auth
-- `GET /api/auth/setup-status` (public)
-- `POST /api/auth/register` (public for first setup; then blocked unless enabled)
-- `POST /api/auth/login` (public)
-- `GET /api/auth/me` (private)
+## 🌐 Deployment
 
-### Public demo
-- `GET /api/public/dashboard-stats` (sample figures only; never reads private records)
+The project can be deployed using the following services:
 
-### Buyers (private, JWT required, scoped to the signed-in user)
-- `GET /api/buyers` (supports `search`, `country`, `status`)
-- `GET /api/buyers/:id`
-- `POST /api/buyers`
-- `PUT /api/buyers/:id`
-- `DELETE /api/buyers/:id`
-- `GET /api/buyers/stats/summary`
+| Component | Hosting |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
 
-### Buyer discovery (public sample search, JWT required only when saving)
-- `GET /api/discover-buyers` (supports `q,country,company,location,industry,page,pageSize`)
-- `GET /api/discover-buyers/filters`
-- `GET /api/discover-buyers/status`
-- Saving a discovery uses `POST /api/buyers`, which requires JWT.
+### Frontend Deployment (Vercel)
 
-## 5) External buyer-data provider (optional)
+1. Import the GitHub repository into Vercel.
+2. Set the Root Directory to `client`.
+3. Select Vite as the framework.
+4. Set the build command to `npm run build`.
+5. Set the output directory to `dist`.
+6. Add the environment variable:
 
-The Find Buyers module supports real providers via server-side env vars:
+```env
+VITE_API_URL=https://your-backend-url.onrender.com/api
+```
 
-- **sample** (default): no key needed, demo data.
-- **apollo**: set `BUYER_DATA_PROVIDER=apollo` and `APOLLO_API_KEY=...`
-- **opencorporates**: set `BUYER_DATA_PROVIDER=opencorporates` and `OPENCORPORATES_API_TOKEN=...`
+7. Deploy the project.
 
-API keys are read **only on the server** and are never exposed to the frontend.
+### Backend Deployment (Render)
 
-## 6) Production checklist (what was hardened)
+1. Create a new Web Service.
+2. Connect your GitHub repository.
+3. Set the Root Directory to `server`.
+4. Set the Build Command:
 
-- JWT authentication + protected frontend routes and protected API routes.
-- Password hashing (`bcryptjs`) and JWT expiry.
-- Input validation/sanitization in buyer APIs (whitelisted fields, email/website/status checks, regex escaping).
-- Mongo ObjectId validation for ID routes.
-- Security middleware: `helmet`, `express-mongo-sanitize`, JSON body size limit.
-- Rate limiting (general + stricter auth limiter).
-- CORS allowlist via `CLIENT_URL`.
-- Central error handling and safer production error messages.
-- Secrets kept in environment variables (`server/.env`, never frontend).
+```bash
+npm install
+```
 
-## 7) Pre-deploy smoke test checklist
+5. Set the Start Command:
 
-Run locally before deploying:
+```bash
+npm start
+```
 
-- [ ] Backend starts with no errors (`npm run dev` in `server`)
-- [ ] Frontend starts and loads (`npm run dev` in `client`)
-- [ ] `/` and `/dashboard` show the demo dashboard in a fresh browser
-- [ ] Add Buyer / Export / Buyer Management redirect visitors to `/login`
-- [ ] Register new account works (`ALLOW_REGISTRATION=true`)
-- [ ] Login/logout works
-- [ ] After login the original restricted page/action resumes
-- [ ] Create buyer (manual) works; required/email validation shows errors
-- [ ] View/edit/delete buyer works
-- [ ] Find Buyers search works (sample provider) and save-to-pipeline works
-- [ ] Export Data exports selected/all filtered CSV and Excel
-- [ ] Find Buyers export (selected/all filtered) works
-- [ ] `GET /api/health` returns ok
+6. Configure the required backend environment variables.
+7. Set `CLIENT_URL` to your deployed Vercel frontend origin.
+8. Deploy the backend.
 
-## 8) Deployment (beginner step-by-step)
+### Database Setup (MongoDB Atlas)
 
-See the detailed deployment guide in the chat response / project notes. Recommended simple stack:
-- **MongoDB Atlas** (database)
-- **Render** (backend web service)
-- **Vercel** or **Netlify** (frontend)
+1. Create a MongoDB Atlas account.
+2. Create a database cluster.
+3. Create a database user.
+4. Configure network access.
+5. Copy your MongoDB connection string.
+6. Add it as `MONGO_URI` in Render environment variables.
 
-## Troubleshooting
+## 🔒 Security Practices
 
-- **CORS error in browser**: `CLIENT_URL` on backend must exactly match your frontend URL (including https, no trailing slash mismatch).
-- **401 Unauthorized**: token missing/expired. Log in again.
-- **MongoDB connection error**: check `MONGO_URI`, Atlas IP allowlist, and DB user/password.
-- **Frontend can't reach API**: verify `VITE_API_URL` points to deployed backend `/api`.
-- **Render cold start**: free tier may sleep; first request can be slow.
+- Passwords are hashed before storage.
+- JWT authentication protects private endpoints.
+- CORS restricts permitted frontend origins.
+- Helmet helps secure HTTP headers.
+- Rate limiting helps prevent excessive API requests.
+- Environment variables protect sensitive configuration.
+- Buyer records should be isolated by authenticated user.
 
-## License
-ISC (you can change this).
+## 📊 Buyer Information
+
+Buyer records can include:
+
+- Company name
+- Contact person
+- Country
+- City
+- Website
+- Industry
+- Email address
+- Phone number
+- Buyer status
+- Source
+- Notes
+
+## 🔮 Future Improvements
+
+- Advanced buyer search and filtering.
+- Integration with external buyer data providers.
+- Automated buyer recommendations.
+- More detailed analytics and reporting.
+- Improved CRM and follow-up management.
+- Additional export formats.
+
+## 👨‍💻 Author
+
+**Shubham Gupta**
+
+GitHub: [@Shubham-web-ai](https://github.com/Shubham-web-ai)
+
+## 📄 License
+
+This project is available for educational and development purposes. Add an appropriate open-source license before permitting reuse and redistribution.
+
+---
+
+**International Buyer Finder — Helping businesses discover opportunities across borders.** 🌍
